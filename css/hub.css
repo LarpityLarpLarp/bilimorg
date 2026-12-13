@@ -1,0 +1,913 @@
+/* ==========================================================================
+   Kostanay BIL v2.1 — Standalone Student Hub Web App (hub.html)
+   Desktop Left Sidebar (262px) + Mobile Compact Top & Bottom 5-Tab Bar
+   Tactile spring interactions · Fixed top padding · Non-nested grade controls
+   ========================================================================== */
+
+body.hub-app-body {
+  min-height: 100vh;
+}
+
+.hub-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Desktop Left Sidebar */
+.hub-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-w);
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface-solid);
+  border-right: 1px solid var(--border);
+  padding: 16px 14px 16px;
+  overflow-y: auto;
+}
+
+.hub-sb-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  margin-bottom: 10px;
+  border-radius: var(--rad-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: color 150ms var(--ease), border-color 150ms var(--ease), transform 220ms var(--ease-spring);
+}
+
+.hub-sb-back:hover {
+  color: var(--ink-strong);
+  border-color: var(--border-strong);
+  transform: translateX(-2px);
+}
+
+.hub-sb-back .icon-svg {
+  width: 14px;
+  height: 14px;
+}
+
+.hub-sb-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 8px 14px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-strong);
+}
+
+.hub-sb-brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.hub-sb-brand-text strong {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  color: var(--ink-strong);
+  line-height: 1.15;
+}
+
+.hub-sb-brand-text span {
+  font-size: 0.74rem;
+  color: var(--gold);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hub-sb-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 11px;
+  margin-bottom: 14px;
+  border-radius: var(--rad-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.hub-sb-profile-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.hub-sb-profile-info strong {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--ink-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hub-sb-profile-info span {
+  display: block;
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+}
+
+.hub-sb-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.hub-nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 41px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--rad-sm);
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.87rem;
+  font-weight: 500;
+  text-align: left;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease), transform 220ms var(--ease-spring);
+}
+
+.hub-nav-item:hover {
+  background: var(--bg-subtle);
+  color: var(--ink-strong);
+  transform: translateX(3px);
+}
+
+.hub-nav-item:active {
+  transform: scale(0.98);
+}
+
+.hub-nav-item.active {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+  color: var(--ink-strong);
+  font-weight: 600;
+}
+
+.hub-nav-item .nav-count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.hub-sb-footer {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hub-sb-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hub-sb-controls .seg-group {
+  width: 100%;
+}
+
+.hub-sb-controls .seg-btn {
+  flex: 1;
+}
+
+.hub-sb-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Mobile Compact Top Bar & Bottom 5-Tab Bar */
+.hub-mobile-top {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 36;
+  height: 54px;
+  padding: 0 14px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.hub-bottom-bar {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border);
+  padding: 4px 6px calc(4px + env(safe-area-inset-bottom));
+}
+
+.hub-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+}
+
+.hub-bot-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 48px;
+  padding: 4px 2px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.66rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 150ms var(--ease), background-color 150ms var(--ease), transform 200ms var(--ease-spring);
+}
+
+.hub-bot-btn:active {
+  transform: scale(0.92);
+}
+
+.hub-bot-btn.active {
+  color: var(--brand);
+  background: var(--brand-soft);
+}
+
+/* Main Workspace Viewport (Fluid padding across viewports) */
+.hub-main {
+  flex: 1;
+  margin-left: var(--sidebar-w);
+  min-width: 0;
+  padding: clamp(22px, 3vw, 36px) clamp(18px, 3vw, 36px) 56px;
+}
+
+.hub-inner {
+  max-width: 1060px;
+  margin: 0 auto;
+}
+
+.hub-page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hub-page-header h1 {
+  font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+}
+
+.hub-notice-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  border-radius: var(--rad-md);
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-border);
+  font-size: 0.83rem;
+  color: var(--ink-strong);
+}
+
+/* SECTION 1: TODAY DASHBOARD */
+.today-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.today-subgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.kpi-big {
+  font-family: var(--font-mono);
+  font-size: 2.15rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+  line-height: 1.1;
+}
+
+.mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.mini-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--rad-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  transition: transform 200ms var(--ease-spring), border-color 150ms var(--ease);
+}
+
+.mini-row:hover {
+  border-color: var(--border-strong);
+}
+
+/* SECTION 2: SCHEDULE (JUNIOR / SENIOR REAL BELLS) */
+.sched-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.day-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--rad-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  max-width: 100%;
+}
+
+.day-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.day-tab {
+  min-height: 34px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease), transform 200ms var(--ease-spring);
+}
+
+.day-tab:active {
+  transform: scale(0.94);
+}
+
+.day-tab.active {
+  background: var(--bg-surface-solid);
+  color: var(--ink-strong);
+  box-shadow: var(--shadow-xs);
+}
+
+.day-tab.sat-tab {
+  color: var(--gold);
+}
+
+.lesson-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lesson-row {
+  display: grid;
+  grid-template-columns: 44px 118px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  border-radius: var(--rad-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  transition: border-color 160ms var(--ease), transform 240ms var(--ease-spring);
+}
+
+.lesson-row:hover {
+  border-color: var(--border-strong);
+  transform: translateX(3px);
+}
+
+.lesson-row.is-now {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+
+.lesson-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lesson-time {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.break-marker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 14px;
+  border-radius: var(--rad-sm);
+  border: 1px dashed var(--gold-border);
+  background: var(--gold-soft);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-strong);
+}
+
+.bells-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.bell-cell {
+  padding: 10px 12px;
+  border-radius: var(--rad-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* SECTION 3: GRADES + BILIMCLASS FORMATIVE CUBES + SPRING CALCULATOR */
+.grades-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.grade-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--rad-lg);
+  overflow: hidden;
+  transition: border-color 180ms var(--ease), transform 260ms var(--ease-spring), box-shadow 200ms var(--ease);
+}
+
+.grade-card:not(.is-open):hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2.5px);
+  box-shadow: var(--shadow-sm);
+}
+
+.grade-card.is-open {
+  grid-column: 1 / -1;
+  border-color: var(--border-strong);
+}
+
+.grade-card-head {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 18px 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: background-color 150ms var(--ease);
+}
+
+.grade-card-head:hover {
+  background: var(--bg-subtle);
+}
+
+.grade-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.grade-pct-block {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.grade-pct {
+  font-family: var(--font-mono);
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+  line-height: 1.1;
+}
+
+.grade-letter {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.grade-letter.g-5 { color: var(--ok-ink); }
+.grade-letter.g-4 { color: var(--info-ink); }
+.grade-letter.g-3 { color: var(--warn-ink); }
+.grade-letter.g-2 { color: var(--err-ink); }
+
+.grade-sum-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.grade-sum-row strong {
+  font-family: var(--font-mono);
+  color: var(--ink-strong);
+}
+
+/* BilimClass Colored Formative Score Cubes (separate sibling from button head) */
+.fo-cubes-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding: 0 20px 18px;
+}
+
+.fo-cube {
+  min-width: 31px;
+  height: 31px;
+  padding: 0 6px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  transition: transform 220ms var(--ease-spring);
+}
+
+.fo-cube:hover {
+  transform: translateY(-2px) scale(1.08);
+}
+
+.fo-cube.fo-high { background: var(--ok-cube); }
+.fo-cube.fo-mid  { background: var(--warn-cube); color: #111113; }
+.fo-cube.fo-low  { background: var(--err-cube); }
+.fo-cube.fo-sim  {
+  background: transparent;
+  color: var(--ink-strong);
+  border: 1.5px dashed var(--brand);
+  animation: kbilPopIn 240ms var(--ease-spring) both;
+}
+
+.fo-cube.fo-sim:active {
+  transform: scale(0.9);
+}
+
+/* Spring Expanded Details & Real-Grades Calculator */
+.grade-expand {
+  border-top: 1px solid var(--border);
+  padding: 20px 20px 22px;
+  background: var(--bg-subtle);
+  animation: kbilExpandSpring 280ms var(--ease-spring) both;
+  transform-origin: top center;
+}
+
+.grade-expand-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 20px;
+}
+
+.marks-log {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.mark-log-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: var(--rad-sm);
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+}
+
+.calc-panel {
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--rad-md);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.stepper-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stepper-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.step-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--ink-strong);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 140ms var(--ease), border-color 140ms var(--ease), transform 200ms var(--ease-spring);
+}
+
+.step-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.step-btn:active {
+  transform: scale(0.9);
+}
+
+.calc-hints {
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+}
+
+/* SECTION 4: ATTENDANCE & HOMEWORK */
+.att-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.att-stat {
+  padding: 13px 15px;
+  border-radius: var(--rad-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.att-stat strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  color: var(--ink-strong);
+}
+
+.att-stat span {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.hw-form-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1.6fr 0.8fr 0.8fr auto;
+  gap: 8px;
+  align-items: end;
+}
+
+.hw-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: var(--rad-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  transition: opacity 180ms var(--ease), transform 220ms var(--ease-spring), border-color 150ms var(--ease);
+}
+
+.hw-item:hover {
+  border-color: var(--border-strong);
+}
+
+.hw-item.is-done {
+  opacity: 0.6;
+}
+
+.hw-check {
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border-strong);
+  background: transparent;
+  color: var(--ink-on-brand);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease), transform 220ms var(--ease-spring);
+}
+
+.hw-check:active {
+  transform: scale(0.86);
+}
+
+.hw-check.checked {
+  background: var(--ok-cube);
+  border-color: var(--ok-cube);
+  color: #FFFFFF;
+}
+
+.hw-urg-high { color: var(--err-ink); font-weight: 600; }
+.hw-urg-mid  { color: var(--warn-ink); font-weight: 600; }
+.hw-urg-low  { color: var(--ink-muted); }
+
+/* SECTION 5: BIL EXAMS */
+.exam-countdown {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 20px 24px;
+  border-radius: var(--rad-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.exam-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.exam-subj-bar {
+  display: grid;
+  grid-template-columns: 1fr 48px;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+.bar-rail {
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.bar-val {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--brand);
+  transition: width 460ms var(--ease-spring);
+}
+
+.bilorg-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 10px;
+  align-items: end;
+  margin-top: 12px;
+}
+
+/* Responsive App Mode */
+@media (max-width: 960px) {
+  .hub-sidebar {
+    display: none;
+  }
+  .hub-mobile-top {
+    display: flex;
+  }
+  .hub-bottom-bar {
+    display: block;
+  }
+  .hub-main {
+    margin-left: 0;
+    padding: 18px clamp(14px, 3.6vw, 22px) calc(84px + env(safe-area-inset-bottom));
+  }
+  .hub-page-header {
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+  }
+  .today-grid,
+  .today-subgrid,
+  .grades-grid,
+  .grade-expand-grid,
+  .exam-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .att-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hw-form-grid,
+  .bilorg-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .day-tab {
+    min-height: 40px;
+    padding: 0 14px;
+  }
+  .step-btn {
+    width: 40px;
+    height: 40px;
+  }
+  .hw-check {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+@media (max-width: 560px) {
+  .lesson-row {
+    grid-template-columns: 36px 1fr auto;
+    gap: 10px;
+    padding: 12px 13px;
+  }
+  .lesson-time {
+    grid-column: 2 / -1;
+    order: 3;
+  }
+  .grade-card-head {
+    padding: 15px 16px 10px;
+  }
+  .fo-cubes-row {
+    padding: 0 16px 15px;
+  }
+  .grade-expand {
+    padding: 16px 16px 18px;
+  }
+  .exam-countdown {
+    padding: 16px 16px;
+  }
+}

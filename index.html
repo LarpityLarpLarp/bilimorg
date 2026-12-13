@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Қостанай БИЛ — Лицей-интернат «Білім-Инновация»</title>
+  <meta name="description" content="Многостраничный сайт Костанайского лицея-интерната «Білім-Инновация» с расписанием звонков, графиком экзаменов BIL и веб-дневником ученика.">
+  <meta property="og:title" content="Қостанай БИЛ — Лицей-интернат «Білім-Инновация»">
+  <meta property="og:description" content="Многостраничный сайт Костанайского лицея-интерната «Білім-Инновация» с расписанием звонков, графиком экзаменов BIL и веб-дневником ученика.">
+  <link rel="icon" type="image/png" href="assets/images/logo-light.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Onest:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Onest:wght@600;700&display=swap" rel="stylesheet"></noscript>
+  <script>(function(){try{var m=(localStorage.getItem('kbil_theme_mode')||'').replace(/"/g,'');var t=(m==='dark'||m==='light')?m:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="home">
+  <div id="site-shell-top"></div>
+
+  <main>
+    <!-- 1. HERO: BRAND IDENTITY + LIVE AUTH/STATUS CARD + REAL BIL.ORG.KZ CALENDAR -->
+    <section class="section">
+      <div class="container hero-split">
+        <div class="fade-in stagger-1">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px">
+            <span class="brand-logo-wrap" style="width:54px;height:54px">
+              <img class="brand-logo-light" src="assets/images/logo-light.png" alt="Қостанай БИЛ" width="54" height="54">
+              <img class="brand-logo-dark" src="assets/images/logo-dark.png" alt="Қостанай БИЛ" width="54" height="54">
+            </span>
+            <div class="meta-line" data-i18n="home_meta">Костанай · 7–11 классы · Одна смена с 08:30</div>
+          </div>
+
+          <h1 data-i18n="home_title">Костанайский лицей-интернат «Білім-Инновация»</h1>
+          <p class="muted" style="margin-top:16px;font-size:1.02rem;max-width:560px" data-i18n="home_desc">
+            Углублённое изучение математики, физики, химии, биологии и информатики на английском языке, официальный график БТС и ҚБО, звонки Junior/Senior и отдельное веб-приложение Студент Хаб.
+          </p>
+
+          <!-- Live Login Card (switches to Current Lesson + GPA immediately after login) -->
+          <div class="home-auth-card" id="home-auth-card"></div>
+        </div>
+
+        <!-- Real bil.org.kz Calendar -->
+        <div class="fade-in stagger-2" id="bil-calendar-mount"></div>
+      </div>
+
+      <!-- Signature Live Horizontal Bell Timeline Ribbon -->
+      <div class="container fade-in stagger-3" style="margin-top:30px">
+        <div id="home-bell-ribbon"></div>
+      </div>
+    </section>
+
+    <!-- 1.5 SHORT GUIDE FOR NEWCOMERS -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="newcomer-band">
+          <div class="newcomer-top">
+            <div>
+              <div class="section-meta" data-i18n="newcomer_meta">Новичкам и поступающим</div>
+              <h2 style="font-size:1.35rem" data-i18n="newcomer_title">Коротко о Қостанай БИЛ и этом портале</h2>
+              <p class="muted" style="margin-top:8px;max-width:680px;font-size:.92rem" data-i18n="newcomer_lead">
+                Қостанай «Білім-Инновация» — специализированный лицей-интернат для 7–11 классов с бесплатным обучением и углублённым STEM-профилем на английском языке.
+              </p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a class="btn btn-secondary btn-sm" href="campus.html" data-i18n="newcomer_cta_campus">Поступление в 7 класс</a>
+              <a class="btn btn-primary btn-sm" href="hub.html" data-i18n="newcomer_cta_hub">Открыть Студент Хаб</a>
+            </div>
+          </div>
+          <div class="newcomer-grid">
+            <div class="newcomer-item">
+              <strong data-i18n="newcomer_c1_t">Как устроена учёба</strong>
+              <p class="muted" style="font-size:.84rem;margin-top:5px" data-i18n="newcomer_c1_d">
+                С 7 класса ученики изучают математику, физику, химию, биологию и информатику на английском, а также казахский, русский и турецкий языки.
+              </p>
+            </div>
+            <div class="newcomer-item">
+              <strong data-i18n="newcomer_c2_t">Звонки Junior и Senior</strong>
+              <p class="muted" style="font-size:.84rem;margin-top:5px" data-i18n="newcomer_c2_d">
+                Уроки начинаются в 08:30 и заканчиваются в 16:15 (8 уроков). Кітап оқу 10:05–10:30, обед Junior 12:00–12:50, обед Senior 13:00–13:50.
+              </p>
+            </div>
+            <div class="newcomer-item">
+              <strong data-i18n="newcomer_c3_t">Зачем нужен Студент Хаб</strong>
+              <p class="muted" style="font-size:.84rem;margin-top:5px" data-i18n="newcomer_c3_d">
+                Подключите BilimClass и bil.org.kz, чтобы видеть свои уроки, оценки ФО/БЖБ/ТЖБ с калькулятором и результаты БТС/ҚБО, или посмотрите демо Senior 9А.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FACTUAL METRICS LEDGER -->
+    <section class="section-tight">
+      <div class="container fade-in stagger-3">
+        <div class="metrics-ledger">
+          <div class="metric-cell">
+            <span class="metric-val" data-i18n="m1_val">08:30 – 16:15</span>
+            <span class="metric-lbl" data-i18n="m1_lbl">Звонки Junior и Senior</span>
+            <span class="metric-sub" data-i18n="m1_sub">8 уроков · Кітап оқу 10:05–10:30 · обед Junior 12:00–12:50, Senior 13:00–13:50.</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-val" data-i18n="m2_val">4 языка</span>
+            <span class="metric-lbl" data-i18n="m2_lbl">Полиязычная программа</span>
+            <span class="metric-sub" data-i18n="m2_sub">STEM-предметы на английском, казахский, русский и турецкий языки.</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-val" data-i18n="m3_val">БТС · ҚБО</span>
+            <span class="metric-lbl" data-i18n="m3_lbl">Сеть экзаменов БИЛ</span>
+            <span class="metric-sub" data-i18n="m3_sub">Республиканские срезы БТС 1–4, олимпиада ҚБО 1–3, Cambridge PET и TSS.</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-val" data-i18n="m4_val">100%</span>
+            <span class="metric-lbl" data-i18n="m4_lbl">Лицей-интернат</span>
+            <span class="metric-sub" data-i18n="m4_sub">Учебный корпус, общежитие, столовая и олимпиадные секции в одном кампусе.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. OFFICIAL DIGITAL PORTALS -->
+    <section class="section section-divider">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-meta" data-i18n="portals_meta">Официальные ресурсы</div>
+            <h2 data-i18n="portals_title">Цифровые сервисы лицея</h2>
+          </div>
+          <p class="muted" style="font-size:.88rem;max-width:380px" data-i18n="portals_desc">
+            Прямые ссылки на официальные платформы сети «Білім-Инновация».
+          </p>
+        </div>
+        <div class="grid-4" id="home-portals"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-shell-bottom"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/hub-store.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/calendar.js"></script>
+</body>
+</html>

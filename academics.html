@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Учёба и экзамены — Қостанай БИЛ</title>
+  <meta name="description" content="Многостраничный сайт Костанайского лицея-интерната «Білім-Инновация» с расписанием звонков, графиком экзаменов BIL и веб-дневником ученика.">
+  <meta property="og:title" content="Қостанай БИЛ — Лицей-интернат «Білім-Инновация»">
+  <meta property="og:description" content="Многостраничный сайт Костанайского лицея-интерната «Білім-Инновация» с расписанием звонков, графиком экзаменов BIL и веб-дневником ученика.">
+  <link rel="icon" type="image/png" href="assets/images/logo-light.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Onest:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Onest:wght@600;700&display=swap" rel="stylesheet"></noscript>
+  <script>(function(){try{var m=(localStorage.getItem('kbil_theme_mode')||'').replace(/"/g,'');var t=(m==='dark'||m==='light')?m:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="academics">
+  <div id="site-shell-top"></div>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="fade-in stagger-1">
+          <div class="section-meta" data-i18n="acad_meta">Учебная программа и оценивание</div>
+          <h1 style="max-width:740px" data-i18n="acad_title">Учёба, звонки и экзамены БИЛ</h1>
+          <p class="muted" style="margin-top:14px;max-width:640px;font-size:1rem" data-i18n="acad_desc">
+            Реальная сетка звонков для 7–8 и 9–11 классов, критериальная формула 25 / 25 / 50 и полный реестр экзаменов bil.org.kz.
+          </p>
+        </div>
+
+        <!-- Grading Formula 25 / 25 / 50 -->
+        <div class="panel fade-in stagger-2" style="margin-top:30px">
+          <div class="split-2">
+            <div>
+              <h2 style="font-size:1.3rem" data-i18n="acad_formula_title">Формула четвертной оценки</h2>
+              <p class="muted" style="margin-top:8px;font-size:.92rem" data-i18n="acad_formula_desc">
+                Итоговый процент за четверть складывается из формативных оценок (ФО), суммативных работ за раздел (БЖБ) и четверть (ТЖБ).
+              </p>
+              <div style="margin-top:18px">
+                <a class="btn btn-primary btn-sm" href="hub.html#grades" data-i18n="nav_open_hub">Открыть Студент Хаб</a>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="panel-subtle">
+                <div class="mono" style="font-size:1.45rem;font-weight:700;color:var(--ink-strong)">25%</div>
+                <strong style="display:block;margin-top:4px;font-size:.88rem" data-i18n="acad_fo_title">ФО (1–10)</strong>
+                <span class="muted" style="font-size:.76rem" data-i18n="acad_fo_sub">Формативные работы</span>
+              </div>
+              <div class="panel-subtle">
+                <div class="mono" style="font-size:1.45rem;font-weight:700;color:var(--ink-strong)">25%</div>
+                <strong style="display:block;margin-top:4px;font-size:.88rem" data-i18n="acad_bjb_title">БЖБ (СОР)</strong>
+                <span class="muted" style="font-size:.76rem" data-i18n="acad_bjb_sub">Суммативные за раздел</span>
+              </div>
+              <div class="panel-subtle">
+                <div class="mono" style="font-size:1.45rem;font-weight:700;color:var(--ink-strong)">50%</div>
+                <strong style="display:block;margin-top:4px;font-size:.88rem" data-i18n="acad_tjb_title">ТЖБ (СОЧ)</strong>
+                <span class="muted" style="font-size:.76rem" data-i18n="acad_tjb_sub">Итог за четверть</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official BIL Exam Registry -->
+    <section class="section section-divider">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-meta">bil.org.kz · 2026–2027</div>
+            <h2 data-i18n="acad_exams_title">Реестр экзаменов сети БИЛ</h2>
+          </div>
+          <div class="filter-bar" id="exam-filter-bar" role="group">
+            <button type="button" class="chip active" data-exam-filter="ALL" data-i18n="acad_filter_all">Все</button>
+            <button type="button" class="chip" data-exam-filter="KBO" data-i18n="acad_filter_kbo">ҚБО</button>
+            <button type="button" class="chip" data-exam-filter="BTS" data-i18n="acad_filter_bts">БТС</button>
+            <button type="button" class="chip" data-exam-filter="LANG" data-i18n="acad_filter_lang">Языковые (PET / TSS)</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="acad_th_exam">Экзамен</th>
+                <th data-i18n="acad_th_date">Дата</th>
+                <th data-i18n="acad_th_grades">Классы и формат</th>
+                <th data-i18n="acad_th_rules">Шкала и веса</th>
+              </tr>
+            </thead>
+            <tbody id="exam-registry-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-shell-bottom"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/academics.js"></script>
+</body>
+</html>

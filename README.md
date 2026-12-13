@@ -1,11 +1,54 @@
-<div align="center">
+# Қостанай «Білім-Инновация» лицей-интернаты — Портал и Студент Хаб
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Веб-портал **Костанайского лицея-интерната «Білім-Инновация»** с поддержкой трёх языков (**KZ / RU / EN**), светлой/тёмной/системной темой, официальной сеткой звонков Junior и Senior (**08:30–16:15**, **Кітап оқу 10:05–10:30**), графиком экзаменов **BIL (`БТС`, `ҚБО`, `PET`, `TSS`)** и приложением **Студент Хаб** с прямым входом через **BilimClass** и **bil.org.kz**.
 
-  <h1>Built with AI Studio</h2>
+---
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## 1. Запуск сайта (прямой вход в BilimClass и bil.org.kz)
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+1. **Через `START_SITE.bat` (Windows, в Казахстане):** дважды нажмите `START_SITE.bat` — сервер запустится на `http://localhost:3000`.
+2. **Вручную (Node.js 20+):**
+   ```bash
+   npm install
+   npm start
+   ```
+3. **Сервер / VPS в Казахстане (Docker или systemd + Nginx):** подробная инструкция находится в [`DEPLOY_KZ.md`](./DEPLOY_KZ.md).
 
-</div>
+---
+
+## 2. Расписание звонков Қостанай БИЛ (08:30–16:15)
+
+- **1 урок:** `08:30 – 09:15`
+- **2 урок:** `09:20 – 10:05`
+- **Кітап оқу (чтение):** `10:05 – 10:30`
+- **Senior (9–11 классы):** 3 (`10:35–11:20`), 4 (`11:25–12:10`), 5 (`12:15–13:00`), **Обед `13:00–13:50`**, 6 (`13:50–14:35`), 7 (`14:40–15:25`), 8 (`15:30–16:15`).
+- **Junior (7–8 классы):** 3 (`10:35–11:15`), 4 (`11:20–12:00`), **Обед `12:00–12:50`**, 5 (`12:55–13:40`), 6 (`13:50–14:35`), 7 (`14:40–15:25`), 8 (`15:30–16:15`).
+
+---
+
+## 3. Структура проекта
+
+```text
+Kostanay-BIL-Site/
+├── index.html              # Главная: лента звонков, вход, календарь bil.org.kz и порталы
+├── hub.html                # Студент Хаб: Сегодня, Расписание, Оценки (25/25/50%), ДЗ, Экзамены БИЛ
+├── academics.html          # Учёба, формула 25/25/50% и реестр экзаменов БТС/ҚБО/PET/TSS
+├── campus.html             # Официальная таблица звонков Junior/Senior, поступление и контакты
+├── server.js               # Express-сервер и stateless-прокси для BilimClass и bil.org.kz
+├── package.json            # Зависимости и npm-скрипты (npm start, npm run check:kz)
+├── .env.example            # Шаблон переменных окружения
+├── .gitignore              # Исключения для GitHub
+├── Dockerfile              # Docker-образ для продакшена в Казахстане
+├── docker-compose.yml      # Запуск через Docker Compose
+├── DEPLOY_KZ.md            # Пошаговый деплой на VPS в Казахстане
+├── START_SITE.bat          # Быстрый локальный запуск на Windows
+├── vercel.json             # Конфигурация маршрутов (если используется внешний прокси)
+├── assets/                 # Гербы (светлый/тёмный) и favicon
+├── css/                    # tokens.css, base.css, layout.css, components.css, hub.css
+├── js/                     # config, icons, i18n, data, auth, shell, calendar, academics, hub-store, hub-app, campus
+├── lib/                    # Серверные прокси-модули BilimClass и bil.org.kz
+├── scripts/                # Скрипт проверки связи из РК (check-kz-reachability.js)
+├── deploy/                 # Конфиги Nginx и systemd для VPS в Казахстане
+├── api/                    # Serverless-обработчики
+└── cloudflare/             # Опциональный Cloudflare Worker
+```

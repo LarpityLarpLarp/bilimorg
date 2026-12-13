@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Kostanay BIL v2.1 — Editorial Design Tokens
+   Light: Airy Sky-Blue Editorial + BIL Navy & Kazakh Gold Emblem Harmony
+   Dark: Pure Neutral Graphite Layers (Zero Blue Cast, Zero Purple Neon)
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* 60% Dominant Sky-Alabaster Canvas & 30% Structural Surfaces */
+  --bg-canvas: #F3F8FE;
+  --bg-canvas-grad: linear-gradient(180deg, #E8F3FE 0%, #F4F9FF 34%, #FAFCFF 100%);
+  --bg-surface: #FFFFFF;
+  --bg-surface-solid: #FFFFFF;
+  --bg-subtle: #EDF5FC;
+  --bg-hover: #E0EEFB;
+  --bg-input: #FFFFFF;
+  --bg-glass: rgba(247, 251, 255, 0.84);
+  --bg-backdrop: rgba(15, 23, 42, 0.42);
+
+  /* Editorial Ink Hierarchy */
+  --ink-strong: #0D1B2A;
+  --ink-body: #2F4156;
+  --ink-muted: #5A6E84;
+  --ink-on-brand: #FFFFFF;
+
+  /* 10% Accent Budget: Deep BIL Sky-Navy + Ornament Gold */
+  --brand: #0369A1;
+  --brand-hover: #075985;
+  --brand-soft: rgba(3, 105, 161, 0.09);
+  --brand-soft-border: rgba(3, 105, 161, 0.24);
+  --brand-ring: rgba(3, 105, 161, 0.24);
+
+  --gold: #A9864E;
+  --gold-soft: rgba(169, 134, 78, 0.12);
+  --gold-border: rgba(169, 134, 78, 0.30);
+
+  /* Toast */
+  --toast-bg: #0D1B2A;
+  --toast-ink: #F8FAFC;
+
+  /* Semantic Status & BilimClass Cubes */
+  --ok-bg: #ECFDF5;
+  --ok-bd: #A7F3D0;
+  --ok-ink: #047857;
+  --ok-cube: #16A34A;
+
+  --warn-bg: #FFFBEB;
+  --warn-bd: #FDE68A;
+  --warn-ink: #B45309;
+  --warn-cube: #D97706;
+
+  --err-bg: #FFF1F2;
+  --err-bd: #FECDD3;
+  --err-ink: #BE123C;
+  --err-cube: #E11D48;
+
+  --info-bg: #E0F2FE;
+  --info-bd: #BAE6FD;
+  --info-ink: #0369A1;
+
+  --neutral-bg: #EEF3F8;
+  --neutral-bd: #D4DFEC;
+  --neutral-ink: #334155;
+
+  /* 1px Editorial Hairline Borders */
+  --border: #D4E2F0;
+  --border-strong: #B4C9DF;
+
+  /* Typography */
+  --font-display: 'Onest', 'Golos Text', system-ui, -apple-system, sans-serif;
+  --font-body: 'Golos Text', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Shape Scale */
+  --rad-xs: 8px;
+  --rad-sm: 10px;
+  --rad-md: 14px;
+  --rad-lg: 18px;
+  --rad-pill: 999px;
+
+  /* Single-Elevation Shadows */
+  --shadow-xs: 0 1px 2px rgba(13, 27, 42, 0.05);
+  --shadow-sm: 0 8px 24px -10px rgba(3, 105, 161, 0.14), 0 1px 3px rgba(13, 27, 42, 0.04);
+  --shadow-md: 0 20px 44px -16px rgba(13, 27, 42, 0.18);
+
+  /* Layout Rhythm & Spring Physics */
+  --container-max: 1200px;
+  --header-h: 66px;
+  --sidebar-w: 262px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1.26, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+/* Pure Neutral Graphite Dark Theme (Zero Blue Tint, Zero Purple Neon) */
+:root[data-theme="dark"],
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: #0C0C0E;
+  --bg-canvas-grad: linear-gradient(180deg, #151518 0%, #0F0F11 42%, #0B0B0C 100%);
+  --bg-surface: #151518;
+  --bg-surface-solid: #151518;
+  --bg-subtle: #1D1D21;
+  --bg-hover: #26262B;
+  --bg-input: #101012;
+  --bg-glass: rgba(17, 17, 20, 0.86);
+  --bg-backdrop: rgba(0, 0, 0, 0.74);
+
+  /* High-Contrast Neutral Graphite Text */
+  --ink-strong: #F4F4F5;
+  --ink-body: #D4D4D8;
+  --ink-muted: #93939C;
+  --ink-on-brand: #0E0E10;
+
+  /* Crisp Alabaster Accent + Champagne Gold Ornament Accent */
+  --brand: #F4F4F5;
+  --brand-hover: #FFFFFF;
+  --brand-soft: rgba(255, 255, 255, 0.08);
+  --brand-soft-border: rgba(255, 255, 255, 0.18);
+  --brand-ring: rgba(255, 255, 255, 0.24);
+
+  --gold: #D9C096;
+  --gold-soft: rgba(217, 192, 150, 0.12);
+  --gold-border: rgba(217, 192, 150, 0.30);
+
+  --toast-bg: #26262B;
+  --toast-ink: #F4F4F5;
+
+  /* Semantic Status & BilimClass Cubes */
+  --ok-bg: rgba(34, 197, 94, 0.13);
+  --ok-bd: rgba(34, 197, 94, 0.30);
+  --ok-ink: #4ADE80;
+  --ok-cube: #22C55E;
+
+  --warn-bg: rgba(245, 158, 11, 0.14);
+  --warn-bd: rgba(245, 158, 11, 0.32);
+  --warn-ink: #FBBF24;
+  --warn-cube: #EAB308;
+
+  --err-bg: rgba(244, 63, 94, 0.14);
+  --err-bd: rgba(244, 63, 94, 0.32);
+  --err-ink: #FB7185;
+  --err-cube: #F43F5E;
+
+  --info-bg: rgba(255, 255, 255, 0.08);
+  --info-bd: rgba(255, 255, 255, 0.18);
+  --info-ink: #E4E4E7;
+
+  --neutral-bg: #1F1F23;
+  --neutral-bd: #313138;
+  --neutral-ink: #D4D4D8;
+
+  /* 1px Graphite Hairline Borders */
+  --border: rgba(255, 255, 255, 0.095);
+  --border-strong: rgba(255, 255, 255, 0.19);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.42);
+  --shadow-sm: 0 12px 30px -12px rgba(0, 0, 0, 0.62);
+  --shadow-md: 0 24px 48px -16px rgba(0, 0, 0, 0.78);
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Студент Хаб — Қостанай БИЛ</title>
+  <meta name="description" content="Отдельное приложение Студент Хаб Қостанай БИЛ: живые звонки Junior/Senior, оценки с кубиками ФО и калькулятором, посещаемость, личные ДЗ и экзамены БИЛ.">
+  <meta property="og:title" content="Студент Хаб — Қостанай БИЛ">
+  <meta property="og:description" content="Отдельное приложение Студент Хаб Қостанай БИЛ: живые звонки Junior/Senior, оценки с кубиками ФО и калькулятором, посещаемость, личные ДЗ и экзамены БИЛ.">
+  <link rel="icon" type="image/png" href="assets/images/logo-light.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Onest:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Onest:wght@600;700&display=swap" rel="stylesheet"></noscript>
+  <script>(function(){try{var m=(localStorage.getItem('kbil_theme_mode')||'').replace(/"/g,'');var t=(m==='dark'||m==='light')?m:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/hub.css">
+</head>
+<body class="hub-app-body" data-page="hub">
+  <!-- Mobile Compact Top Bar -->
+  <header class="hub-mobile-top" id="hub-mobile-top"></header>
+
+  <div class="hub-shell">
+    <!-- Desktop Fixed Left Sidebar (256px) -->
+    <aside class="hub-sidebar" id="hub-sidebar" aria-label="Student Hub Navigation"></aside>
+
+    <!-- Main App Viewport -->
+    <main class="hub-main">
+      <div class="hub-inner" id="hub-main-mount"></div>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom 5-Tab Bar -->
+  <nav class="hub-bottom-bar" id="hub-bottom-bar" aria-label="Mobile Hub Tabs"></nav>
+
+  <script src="js/config.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/hub-store.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/hub-app.js"></script>
+</body>
+</html>

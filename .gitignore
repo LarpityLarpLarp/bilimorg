@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Local environment secrets
+.env
+.env.local
+.env.*.local
+
+# Runtime / editor / OS files
+.data/
+.aistudio/
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+public/assets/aistudio/

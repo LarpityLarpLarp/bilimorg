@@ -1,0 +1,240 @@
+/* ==========================================================================
+   Kostanay BIL v2.2 — Editorial Typography & Crisp Spring Motion
+   No @view-transition iframe stall, no background-attachment: fixed.
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--bg-canvas);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+  font-family: var(--font-body);
+  font-size: clamp(14.5px, 0.3vw + 13.8px, 15.5px);
+  line-height: 1.6;
+  color: var(--ink-body);
+  background-color: var(--bg-canvas);
+  background-image: var(--bg-canvas-grad);
+  background-repeat: no-repeat;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 200ms var(--ease), color 200ms var(--ease);
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+[data-theme="dark"] body {
+  letter-spacing: 0.008em;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  color: var(--ink-strong);
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.15rem, 4.1vw, 3.35rem);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+}
+
+h3 {
+  font-size: 1.08rem;
+  letter-spacing: -0.018em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--brand);
+  text-decoration: none;
+  transition: color 150ms var(--ease), opacity 150ms var(--ease);
+}
+
+a:hover {
+  color: var(--brand-hover);
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+a, button, input, select, textarea, summary {
+  touch-action: manipulation;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.mono, .tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+/* Official Light / Dark Automatic Emblem Switch */
+.brand-logo-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 260ms var(--ease-spring);
+}
+
+.brand-link:hover .brand-logo-wrap,
+.hub-sb-brand:hover .brand-logo-wrap {
+  transform: scale(1.06) rotate(-2deg);
+}
+
+.brand-logo-wrap img {
+  object-fit: contain;
+}
+
+.brand-logo-dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .brand-logo-light,
+[data-theme="dark"] .brand-logo-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .brand-logo-dark,
+[data-theme="dark"] .brand-logo-dark {
+  display: block;
+}
+
+.icon-svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Choreographed Spring Keyframes (Compositor-only: transform + opacity)
+   ========================================================================== */
+@keyframes kbilPageOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes kbilPageIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes kbilRiseSpring {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes kbilPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes kbilExpandSpring {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scaleY(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes kbilModalSpring {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.fade-in {
+  animation: kbilRiseSpring 380ms var(--ease-spring) both;
+}
+
+.stagger-1 { animation: kbilRiseSpring 380ms var(--ease-spring) 40ms both; }
+.stagger-2 { animation: kbilRiseSpring 400ms var(--ease-spring) 95ms both; }
+.stagger-3 { animation: kbilRiseSpring 420ms var(--ease-spring) 150ms both; }
+.stagger-4 { animation: kbilRiseSpring 440ms var(--ease-spring) 205ms both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+}

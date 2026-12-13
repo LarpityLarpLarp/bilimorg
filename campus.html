@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кампус и поступление — Қостанай БИЛ</title>
+  <meta name="description" content="Многостраничный сайт Костанайского лицея-интерната «Білім-Инновация» с расписанием звонков, графиком экзаменов BIL и веб-дневником ученика.">
+  <meta property="og:title" content="Қостанай БИЛ — Лицей-интернат «Білім-Инновация»">
+  <meta property="og:description" content="Многостраничный сайт Костанайского лицея-интерната «Білім-Инновация» с расписанием звонков, графиком экзаменов BIL и веб-дневником ученика.">
+  <link rel="icon" type="image/png" href="assets/images/logo-light.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Onest:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Onest:wght@600;700&display=swap" rel="stylesheet"></noscript>
+  <script>(function(){try{var m=(localStorage.getItem('kbil_theme_mode')||'').replace(/"/g,'');var t=(m==='dark'||m==='light')?m:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="campus">
+  <div id="site-shell-top"></div>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="fade-in stagger-1">
+          <div class="section-meta" data-i18n="camp_meta">Кампус и поступление в 7 класс</div>
+          <h1 style="max-width:740px" data-i18n="camp_title">Лицей-интернат и поступление</h1>
+          <p class="muted" style="margin-top:14px;max-width:640px;font-size:1rem" data-i18n="camp_desc">
+            Распорядок дня с реальными переменами, условия проживания в общежитии и порядок отбора учеников в 7 класс.
+          </p>
+        </div>
+
+        <!-- Live Bell Ribbon + Official 45-Min Junior & Senior Tables -->
+        <div class="fade-in stagger-2" style="margin-top:30px">
+          <h2 style="font-size:1.35rem" data-i18n="camp_bells_title">Официальное расписание звонков</h2>
+          <p class="muted" style="margin-top:6px;font-size:.92rem" data-i18n="camp_bells_sub">
+            Кітап оқу 10:05–10:30 общее для всех классов. Обед Junior 12:00–12:50, обед Senior 13:00–13:50, 8 уроков до 16:15.
+          </p>
+
+          <div id="campus-bell-ribbon" style="margin-top:18px"></div>
+
+          <div class="split-2" style="margin-top:18px;align-items:start">
+            <div class="panel">
+              <strong style="display:block;font-size:.96rem;color:var(--ink-strong);margin-bottom:14px" data-i18n="camp_junior_lbl">
+                Junior (7–8 классы · 1–8 уроки до 16:15)
+              </strong>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <tbody id="campus-bells-junior"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <strong style="display:block;font-size:.96rem;color:var(--ink-strong);margin-bottom:14px" data-i18n="camp_senior_lbl">
+                Senior (9–11 классы · 1–8 уроки до 16:15)
+              </strong>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <tbody id="campus-bells-senior"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admissions Steps & Contacts -->
+    <section class="section section-divider">
+      <div class="container split-asym">
+        <div>
+          <h2 style="font-size:1.3rem" data-i18n="camp_adm_title">Поступление в 7 класс</h2>
+          <p class="muted" style="margin-top:8px;font-size:.9rem" data-i18n="camp_adm_sub">
+            Единый республиканский конкурс сети «Білім-Инновация» проходит весной на портале bilemtihan.kz.
+          </p>
+
+          <div class="panel" style="margin-top:20px">
+            <h3 style="font-size:1rem" data-i18n="camp_contact_title">Контакты и адрес</h3>
+            <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;font-size:.88rem">
+              <div data-i18n="footer_addr">г. Костанай, пр. Кобыланды батыра, 31</div>
+              <div class="mono">+7 (7142) 55-04-11</div>
+              <div class="mono muted">kostanaybil@mail.kz</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-address" data-i18n="camp_copy_addr">Скопировать адрес</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-phone" data-i18n="camp_copy_phone">Скопировать телефон</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="steps-list">
+          <div class="step-item">
+            <span class="step-num">01</span>
+            <div>
+              <strong style="display:block;color:var(--ink-strong)" data-i18n="camp_step1_t">Онлайн-регистрация</strong>
+              <p class="muted" style="font-size:.88rem;margin-top:4px" data-i18n="camp_step1_d">
+                Подача заявки родителями учеников 6 класса на официальном сайте bilemtihan.kz в феврале–апреле.
+              </p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">02</span>
+            <div>
+              <strong style="display:block;color:var(--ink-strong)" data-i18n="camp_step2_t">I тур тестирования</strong>
+              <p class="muted" style="font-size:.88rem;margin-top:4px" data-i18n="camp_step2_d">
+                Тест по математике, логике, казахскому/русскому языку и истории Казахстана.
+              </p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">03</span>
+            <div>
+              <strong style="display:block;color:var(--ink-strong)" data-i18n="camp_step3_t">II тур и зачисление</strong>
+              <p class="muted" style="font-size:.88rem;margin-top:4px" data-i18n="camp_step3_d">
+                Углублённое тестирование для прошедших I тур и публикация списков зачисленных.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-shell-bottom"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/campus.js"></script>
+</body>
+</html>
